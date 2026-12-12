@@ -1,0 +1,68 @@
+{
+  "_comment": "Documented input contract of the simulated application. Context features and rules are derived from this file only.",
+  "endpoints": {
+    "login": {
+      "method": "POST",
+      "path": "/api/login",
+      "body": {
+        "username": { "type": "string", "required": true, "max_length": 64 },
+        "password": { "type": "string", "required": true, "max_length": 128 }
+      }
+    },
+    "search": {
+      "method": "POST",
+      "path": "/api/search",
+      "body": {
+        "q": { "type": "string", "max_length": 128 },
+        "category": { "type": "string", "operators": ["$in"], "max_length": 64 },
+        "price": { "type": "number", "operators": ["$gt", "$gte", "$lt", "$lte"] },
+        "tags": { "type": "array", "items": "string" },
+        "page": { "type": "integer" }
+      }
+    },
+    "profile": {
+      "method": "PUT",
+      "path": "/api/profile",
+      "write": true,
+      "body": {
+        "name": { "type": "string", "max_length": 128 },
+        "email": { "type": "string", "max_length": 128 },
+        "age": { "type": "integer" },
+        "bio": { "type": "string", "max_length": 1000 },
+        "address": {
+          "type": "object",
+          "fields": {
+            "street": { "type": "string" },
+            "city": { "type": "string" },
+            "zip": { "type": "string" }
+          }
+        },
+        "interests": { "type": "array", "items": "string" }
+      }
+    },
+    "filter": {
+      "method": "POST",
+      "path": "/api/filter",
+      "body": {
+        "filter": {
+          "type": "query",
+          "logical": ["$and", "$or"],
+          "fields": {
+            "name": { "type": "string", "operators": ["$eq", "$ne", "$regex", "$options", "$in"], "max_length": 128 },
+            "category": { "type": "string", "operators": ["$eq", "$ne", "$in", "$nin"] },
+            "price": { "type": "number", "operators": ["$eq", "$ne", "$gt", "$gte", "$lt", "$lte"] },
+            "age": { "type": "integer", "operators": ["$eq", "$ne", "$gt", "$gte", "$lt", "$lte", "$in"] },
+            "rating": { "type": "number", "operators": ["$eq", "$gt", "$gte", "$lt", "$lte"] },
+            "quantity": { "type": "integer", "operators": ["$eq", "$gt", "$gte", "$lt", "$lte"] },
+            "status": { "type": "string", "operators": ["$eq", "$ne", "$in", "$nin", "$exists"] },
+            "city": { "type": "string", "operators": ["$eq", "$ne", "$in"] },
+            "in_stock": { "type": "boolean", "operators": ["$eq", "$ne"] },
+            "tags": { "type": "string", "operators": ["$in", "$nin", "$all", "$size", "$exists"] }
+          }
+        },
+        "sort": { "type": "string" },
+        "limit": { "type": "integer" }
+      }
+    }
+  }
+}

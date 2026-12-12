@@ -1,0 +1,8 @@
+origin,endpoint,label,rules,example,count
+template:hb_search_code_question,search,0,R009,"{""q"": ""this.name is undefined""}",23
+template:hb_filter_string_number,filter,0,R002,"{""filter"": {""price"": {""$gt"": ""415""}}, ""limit"": 10}",28
+template:hb_filter_unlisted_field,filter,0,R004,"{""filter"": {""brand"": ""Lamp""}}",28
+template:hb_profile_nested_name,profile,0,R001,"{""name"": {""first"": ""John"", ""last"": ""Noah""}}",28
+corpus:14,profile,1,R012,"{""name"": ""{ \""$or\"": [ {}, { \""a\"": \""a""}",16
+corpus:15,search,1,,"{""q"": ""' } ], $comment:'successful MongoDB injection'""}",16
+template:hb_profile_developer_bio,profile,0,R009,"{""bio"": ""DBA: db.users.find() all day""}",14

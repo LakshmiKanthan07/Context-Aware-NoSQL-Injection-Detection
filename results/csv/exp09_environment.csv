@@ -1,0 +1,2 @@
+master,execution,driver_memory,python,platform,cpus_visible,spark
+local[8],"single machine, local mode",6g,3.14.4,Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43,16,4.3.0

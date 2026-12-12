@@ -1,0 +1,9 @@
+category,benign_label,malicious_label
+admin_command,9,5
+injection_string,0,4
+javascript_injection,6,75
+not_mongodb,8,2
+operator_query,84,115
+plain_values,43,17
+privilege_fields,5,3
+server_code,24,0

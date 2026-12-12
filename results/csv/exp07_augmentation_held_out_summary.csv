@@ -1,0 +1,9 @@
+training,detector,features,recall_unseen_mean,recall_unseen_std,benign_fpr_mean,benign_fpr_std
+original,ml,payload,0.5442,0.3769,0.2343,0.1594
+original,hybrid,payload,0.5795,0.3793,0.2243,0.1429
+original,ml,context,0.8022,0.2399,0.0533,0.0484
+original,hybrid,context,0.967,0.1199,0.0435,0.0248
+augmented,ml,payload,0.646,0.3338,0.244,0.1425
+augmented,hybrid,payload,0.6655,0.3199,0.233,0.1296
+augmented,ml,context,0.8166,0.2483,0.0406,0.0369
+augmented,hybrid,context,0.9641,0.1242,0.044,0.0251

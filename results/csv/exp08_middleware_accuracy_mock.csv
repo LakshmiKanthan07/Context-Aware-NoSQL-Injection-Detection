@@ -1,0 +1,6 @@
+database,endpoint,benign,benign_rejected,attacks,attacks_rejected,false_positive_rate,detection_rate
+mock,login,295,0,104,100,0,0.962
+mock,profile,271,14,138,138,0.052,1
+mock,filter,275,0,106,106,0,1
+mock,search,344,0,138,94,0,0.681
+mock,all,1185,14,486,438,0.012,0.901

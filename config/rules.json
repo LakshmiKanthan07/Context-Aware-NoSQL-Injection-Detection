@@ -1,0 +1,27 @@
+{
+  "_comment": "action=block rejects on its own in the rules-only detector; action=flag is reported and informs the hybrid score. scope=context needs the endpoint schema, scope=payload does not. enforce=true rejects in every hybrid policy, whatever the model says. R013 was added on 11 Dec 2026 after the test results were seen; see reports/final_research_report.md.",
+  "limits": { "max_depth": 6, "max_raw_length": 4096 },
+  "privilege_fields": ["role", "roles", "isadmin", "is_admin", "admin", "permissions", "privileges", "scope", "scopes", "group", "groups", "access_level", "accesslevel", "superuser", "is_superuser", "is_staff", "verified", "is_verified", "owner", "owner_id", "user_id", "userid", "account_type", "plan", "tier", "balance", "credits", "password", "password_hash", "token", "api_key"],
+  "context_rules": [
+    { "id": "R001", "name": "object_where_primitive_expected", "severity": "high", "action": "block", "enabled": true, "description": "An object or operator was sent where the endpoint expects a single value." },
+    { "id": "R002", "name": "operator_not_allowed_here", "severity": "high", "action": "block", "enabled": true, "description": "A query operator is not permitted for this field on this endpoint." },
+    { "id": "R003", "name": "server_side_javascript", "severity": "critical", "action": "block", "enabled": true, "description": "An operator that executes server-side JavaScript is present." },
+    { "id": "R004", "name": "field_not_queryable", "severity": "high", "action": "block", "enabled": true, "description": "The query targets a field this endpoint does not expose." },
+    { "id": "R005", "name": "primitive_type_mismatch", "severity": "low", "action": "flag", "enabled": true, "description": "A value has a different primitive type than the schema expects." },
+    { "id": "R006", "name": "unknown_parameter", "severity": "low", "action": "flag", "enabled": true, "description": "The request carries a parameter the schema does not define." },
+    { "id": "R007", "name": "unsafe_regex", "severity": "medium", "action": "block", "enabled": true, "description": "A permitted regular expression matches everything or risks catastrophic backtracking." },
+    { "id": "R008", "name": "excessive_nesting", "severity": "medium", "action": "block", "enabled": true, "description": "The input is nested more deeply than the configured limit." },
+    { "id": "R009", "name": "javascript_injection_string", "severity": "high", "action": "block", "enabled": true, "description": "A string value looks like an attempt to break into evaluated JavaScript." },
+    { "id": "R010", "name": "invalid_input", "severity": "medium", "action": "block", "enabled": true, "description": "The input is not well-formed or is too large." },
+    { "id": "R011", "name": "duplicate_keys", "severity": "high", "action": "block", "enabled": true, "description": "A JSON object repeats a key, which parsers resolve inconsistently." },
+    { "id": "R012", "name": "operator_text_in_string", "severity": "low", "action": "flag", "enabled": true, "description": "A string value contains text that looks like a query operator." },
+    { "id": "R013", "name": "privilege_field_on_write", "severity": "high", "action": "block", "enforce": true, "enabled": true, "added_after_test": true, "description": "A write endpoint received an undeclared field whose name suggests privileges or ownership (possible mass assignment, e.g. role)." }
+  ],
+  "payload_rules": [
+    { "id": "P001", "name": "server_side_javascript", "severity": "critical", "action": "block", "enabled": true, "description": "An operator that executes server-side JavaScript is present." },
+    { "id": "P002", "name": "any_query_operator", "severity": "high", "action": "block", "enabled": true, "description": "A query operator is present (no context to judge whether it is legitimate)." },
+    { "id": "P003", "name": "javascript_injection_string", "severity": "high", "action": "block", "enabled": true, "description": "A string value looks like an attempt to break into evaluated JavaScript." },
+    { "id": "P004", "name": "excessive_nesting", "severity": "medium", "action": "block", "enabled": true, "description": "The input is nested more deeply than the configured limit." },
+    { "id": "P005", "name": "invalid_input", "severity": "medium", "action": "block", "enabled": true, "description": "The input is not well-formed or is too large." }
+  ]
+}

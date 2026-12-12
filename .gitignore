@@ -1,0 +1,18 @@
+node_modules/
+tools/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+results/logs/
+data/synthetic/*
+!data/synthetic/sample_train_1000.jsonl
+models/*.joblib
+# University documents and third-party papers: do not publish.
+*.docx
+ref papers/
+
+# Local notes and tooling
+.claude/
+PROGRESS.md
+DOCUMENT_ANALYSIS.md
+PROJECT_ANALYSIS.md

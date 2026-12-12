@@ -1,0 +1,16 @@
+{
+  "_comment": "Invented demo data for the local application only.",
+  "users": [
+    { "username": "alice", "password": "Alice@demo1", "name": "Alice", "role": "user", "age": 22 },
+    { "username": "john", "password": "John#demo2", "name": "John", "role": "user", "age": 31 },
+    { "username": "admin", "password": "Admin!demo3", "name": "Administrator", "role": "admin", "age": 40 }
+  ],
+  "products": [
+    { "name": "Laptop", "category": "electronics", "price": 55000, "rating": 4.5, "status": "active", "in_stock": true },
+    { "name": "Phone", "category": "electronics", "price": 18000, "rating": 4.2, "status": "active", "in_stock": true },
+    { "name": "Chair", "category": "furniture", "price": 3200, "rating": 3.9, "status": "pending", "in_stock": false },
+    { "name": "Lamp", "category": "furniture", "price": 700, "rating": 4.0, "status": "active", "in_stock": true },
+    { "name": "Mixer", "category": "kitchen", "price": 2500, "rating": 4.1, "status": "archived", "in_stock": false },
+    { "name": "Shoes", "category": "fashion", "price": 1900, "rating": 3.7, "status": "active", "in_stock": true }
+  ]
+}

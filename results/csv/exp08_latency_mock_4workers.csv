@@ -1,0 +1,7 @@
+database,detector_workers,concurrency,detector,requests,median_ms,p95_ms,p99_ms,mean_ms,throughput_rps
+mock,4,1,disabled,3000,0.206,0.451,0.768,0.247,4040.401
+mock,4,1,enabled,3000,1.646,3.421,4.559,1.985,503.499
+mock,4,10,disabled,3000,2.407,4.432,7.024,2.526,3943.71
+mock,4,10,enabled,3000,4.993,8.327,10.942,5.196,1903.618
+mock,4,50,disabled,3000,8.942,14.146,15.529,8.948,5470.299
+mock,4,50,enabled,3000,18.997,30.854,57.586,19.481,2363.503

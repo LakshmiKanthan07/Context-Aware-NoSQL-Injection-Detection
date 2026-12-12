@@ -1,0 +1,9 @@
+endpoint,label,requests,rule_rejected
+filter,0,87385,4657
+filter,1,37634,37634
+login,0,87603,0
+login,1,37621,37621
+profile,0,86877,3391
+profile,1,37774,37774
+search,0,87771,1756
+search,1,37335,37335

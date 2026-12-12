@@ -1,0 +1,14 @@
+# Windows / training environment (versions used for the reported results)
+numpy==2.5.4
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.7.2
+xgboost==3.4.1
+joblib==1.6.0
+matplotlib==3.11.2
+pytest==9.2.0
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0
+# Spark (run from WSL with Java 17); WSL also needs a Linux numpy build, see docs/setup.md
+pyspark==4.3.0

@@ -1,0 +1,23 @@
+statistic,value
+records,400
+benign,179
+malicious,221
+missing_text,0
+unique_texts,303
+exact_duplicate_records,97
+texts_with_conflicting_labels,6
+records_with_conflicting_labels,13
+near_duplicate_pairs_over_threshold,217
+unique_texts_with_a_near_duplicate,144
+jaccard_threshold,0.8
+structural_skeletons,65
+skeletons_with_both_labels,12
+records_in_mixed_skeletons,280
+max_accuracy_from_structure_alone,0.7225
+records_containing_benign_or_malicious_word,69
+share_where_that_word_matches_label,1.0
+length_min,2
+length_median,51
+length_p95,87
+length_max,108
+operator_counts,"{""$regex"": 46, ""$ne"": 31, ""$gt"": 30, ""$where"": 30, ""$type"": 28, ""$or"": 20, ""$in"": 18, ""$exists"": 14, ""$size"": 13, ""$eq"": 12, ""$and"": 10, ""$not"": 7, ""$lt"": 6, ""$nin"": 5, ""$options"": 5, ""$gte"": 4, ""$elemMatch"": 4, ""$comment"": 2, ""$set"": 2, ""$group"": 1, ""$phone"": 1, ""$sum"": 1, ""$match"": 1, ""$username"": 1, ""$password"": 1, ""$mod"": 1, ""$nor"": 1}"

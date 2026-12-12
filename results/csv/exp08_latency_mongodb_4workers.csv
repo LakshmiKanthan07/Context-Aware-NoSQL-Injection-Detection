@@ -1,0 +1,7 @@
+database,detector_workers,concurrency,detector,requests,median_ms,p95_ms,p99_ms,mean_ms,throughput_rps
+mongodb,4,1,disabled,3000,0.819,1.328,2.047,0.877,1139.957
+mongodb,4,1,enabled,3000,2.422,4.696,5.945,2.766,361.5
+mongodb,4,10,disabled,3000,3.693,6.286,7.724,3.93,2533.33
+mongodb,4,10,enabled,3000,4.982,7.583,9.534,5.193,1910.098
+mongodb,4,50,disabled,3000,15.826,26.428,31.206,16.812,2914.716
+mongodb,4,50,enabled,3000,21.349,30.569,49.689,21.968,2200.749

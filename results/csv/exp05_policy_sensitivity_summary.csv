@@ -1,0 +1,4 @@
+policy,accuracy_mean,accuracy_std,precision_mean,precision_std,recall_mean,recall_std,f1_mean,f1_std,fpr_mean,fpr_std
+or,0.9568,0.02,0.8878,0.0529,0.9888,0.0252,0.9346,0.0295,0.0565,0.0269
+critical_ml,0.9476,0.0328,0.891,0.0717,0.9548,0.0443,0.9204,0.0462,0.057,0.0421
+weighted,0.9594,0.0167,0.9136,0.0478,0.9634,0.0418,0.9366,0.025,0.0425,0.0244

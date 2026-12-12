@@ -1,0 +1,55 @@
+{
+  "dataset_file": "data/raw/zenodo_8256115/finaldataset.json",
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "split": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "cv_folds": 4,
+  "near_duplicate_jaccard": 0.8,
+  "traffic": {
+    "_comment": "Context-enriched request set. Every endpoint gets the same attack share so that endpoint identity alone cannot predict the label.",
+    "seed": 2026,
+    "requests_per_endpoint": 2000,
+    "attack_share": 0.3,
+    "hard_benign_share": 0.08
+  },
+  "latency": {
+    "requests": 3000,
+    "warmup": 200
+  },
+  "bigdata": {
+    "sizes": [
+      10000,
+      50000,
+      100000,
+      250000,
+      500000
+    ],
+    "repeats": 3,
+    "cores": 8,
+    "driver_memory": "6g"
+  },
+  "python": "3.13.17",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "scikit-learn": "1.7.2",
+  "xgboost": "3.4.1",
+  "run_at": "2026-12-11T06:32:30+00:00",
+  "experiments": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10
+  ]
+}

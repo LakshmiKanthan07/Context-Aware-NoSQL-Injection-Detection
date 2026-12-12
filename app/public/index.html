@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD-44 NoSQL Injection Detection</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Context-aware NoSQL injection detection</h1>
+  <p class="muted">BD-44 research prototype. Request traffic is synthetic; results describe this demo application, not production systems.</p>
+  <p id="status" class="muted">Connecting…</p>
+  <nav><a href="#try">Try a request</a><a href="#session">This session</a><a href="#detection">Detection</a><a href="#robustness">Robustness</a><a href="#latency">Latency</a><a href="#bigdata">Big data</a><a href="#corpus">Base corpus</a></nav>
+</header>
+<main>
+  <section id="tiles" class="tiles"></section>
+
+  <section id="try">
+    <h2>Try a request</h2>
+    <p class="muted">Inspected by the real detector. Nothing is sent to the database.</p>
+    <div class="grid two">
+      <div class="card">
+        <label for="sample">Sample</label>
+        <select id="sample"></select>
+        <label for="path">Endpoint</label>
+        <select id="path">
+          <option value="/api/login">POST /api/login</option>
+          <option value="/api/search">POST /api/search</option>
+          <option value="/api/profile">PUT /api/profile</option>
+          <option value="/api/filter">POST /api/filter</option>
+        </select>
+        <label for="body">Request body (JSON or form encoded)</label>
+        <textarea id="body" rows="6" spellcheck="false"></textarea>
+        <button id="run">Inspect request</button>
+      </div>
+      <div class="card" id="verdict"><p class="muted">Pick a sample or type a body, then inspect it.</p></div>
+    </div>
+    <div class="grid three" id="detail"></div>
+  </section>
+
+  <section id="session">
+    <h2>This session</h2>
+    <p class="muted">Requests that reached the four endpoints since the server started.</p>
+    <div class="grid three" id="session-charts"></div>
+  </section>
+
+  <section id="detection">
+    <h2>Detection quality</h2>
+    <p class="muted">Held-out request families, mean of 5 seeds.</p>
+    <div class="grid two" id="detection-charts"></div>
+    <div class="card"><h3>Confusion matrices (test requests summed over 5 seeds)</h3><div id="confusion" class="matrices"></div></div>
+    <div class="card"><h3>Rules, ML and hybrid</h3><div id="detector-table" class="scroll"></div></div>
+    <div class="card"><h3>By endpoint</h3><div id="endpoint-table" class="scroll"></div></div>
+  </section>
+
+  <section id="robustness">
+    <h2>Robustness to unseen variants</h2>
+    <div class="grid two" id="robustness-charts"></div>
+  </section>
+
+  <section id="latency">
+    <h2>Latency</h2>
+    <p class="muted">Benign held-out requests, one detector process unless stated.</p>
+    <div class="grid two" id="latency-charts"></div>
+  </section>
+
+  <section id="bigdata">
+    <h2>Batch processing with PySpark</h2>
+    <p class="muted">Local mode on one machine. This is not a cluster result.</p>
+    <div class="grid two" id="bigdata-charts"></div>
+    <div class="card"><h3>Stage times and memory (median of repeats)</h3><div id="bigdata-table" class="scroll"></div></div>
+  </section>
+
+  <section id="corpus">
+    <h2>Base corpus (Rameshwar et al., 2024)</h2>
+    <div class="grid two" id="corpus-charts"></div>
+  </section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
